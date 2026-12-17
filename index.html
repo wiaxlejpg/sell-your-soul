@@ -67,10 +67,19 @@
     text-shadow:0 0 6px var(--pink),0 0 18px var(--pink);
   }
   .logo small{font-family:var(--mono);font-size:11px;color:var(--cyan);display:block;letter-spacing:3px;text-shadow:none;margin-top:-4px}
-  nav ul{display:flex;gap:22px;list-style:none;font-family:var(--mono);font-size:14px}
+  nav ul{display:flex;gap:22px;list-style:none;font-family:var(--mono);font-size:14px;margin-left:auto}
   nav ul a{color:var(--text);text-decoration:none;text-transform:uppercase}
   nav ul a:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
   @media(max-width:700px){nav ul{display:none}}
+
+  /* ---------- language switch ---------- */
+  .lang{display:flex;align-items:center;gap:4px;font-family:var(--mono);font-size:14px;border:1px solid rgba(0,240,255,.5);padding:3px}
+  .lang button{
+    background:transparent;border:none;color:var(--dim);font-family:var(--mono);font-size:14px;
+    padding:4px 8px;cursor:pointer;
+  }
+  .lang button:hover{color:#fff}
+  .lang button.active{background:var(--cyan);color:#000}
 
   /* ---------- hero ---------- */
   .hero{
@@ -99,7 +108,7 @@
   }
   .glitch{
     position:relative;display:block;font-family:var(--display);text-transform:uppercase;
-    font-size:clamp(64px,14vw,170px);line-height:.88;color:#fff;
+    font-size:clamp(60px,13vw,160px);line-height:.88;color:#fff;
     text-shadow:0 0 4px #fff,0 0 22px var(--pink),0 0 50px var(--pink);
     transform:rotate(-2deg);
   }
@@ -218,6 +227,7 @@
     display:flex;gap:10px;align-items:flex-start;text-transform:none;color:var(--text);
     font-family:var(--body);font-size:17px;letter-spacing:0;margin-bottom:8px;cursor:pointer;
   }
+  .checks label.group{color:var(--cyan);font-family:var(--mono);font-size:13px;text-transform:uppercase;cursor:default}
   .checks input{accent-color:var(--pink);margin-top:4px;width:18px;height:18px;flex:none}
   .hint{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:4px}
   .terminal .cta{width:100%;font-size:28px}
@@ -226,7 +236,7 @@
   /* ---------- success ---------- */
   #success{display:none;padding:40px 28px;text-align:center}
   #success h3{font-family:var(--display);font-size:clamp(34px,6vw,56px);color:#fff;text-shadow:0 0 18px var(--pink);line-height:1.05}
-  #success h3 span{color:var(--yellow)}
+  #success h3 #okName{color:var(--yellow)}
   #success p{font-family:var(--mono);color:var(--cyan);margin:14px 0 24px}
 
   /* ---------- loader ---------- */
@@ -273,57 +283,59 @@
 </head>
 <body>
 
-<div class="ticker"><span>
-  BREAKING: DEATH OFFICIALLY DECLARED "A LEGACY FEATURE" ••• AFTERLINK STOCK +3,000% AFTER CEO UPLOADS HIMSELF TWICE ••• NEW: SHARE YOUR CONSCIOUSNESS WITH UP TO 5 FAMILY MEMBERS* ••• WEATHER: ACID DRIZZLE, 23°C, MOOD ADJUSTMENTS RECOMMENDED ••• YOUR BODY CALLED. IT SAID IT'S TIRED. ••• *FAMILY MEMBERS MAY MERGE
-</span></div>
+<div class="ticker"><span data-i18n="ticker"></span></div>
 
 <nav>
   <a class="logo" href="#">AFTERLINK<small>SOUL SYSTEMS CORP.</small></a>
   <ul>
-    <li><a href="#how">How it works</a></li>
-    <li><a href="#plans">Plans</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#upload">Upload</a></li>
+    <li><a href="#how" data-i18n="nav_how"></a></li>
+    <li><a href="#plans" data-i18n="nav_plans"></a></li>
+    <li><a href="#reviews" data-i18n="nav_reviews"></a></li>
+    <li><a href="#upload" data-i18n="nav_upload"></a></li>
   </ul>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="it">IT</button>
+  </div>
 </nav>
 
 <header class="hero">
-  <div class="stamp">LIMITED OFFER<b>-0%</b>FOREVER</div>
+  <div class="stamp" data-i18n="stamp"></div>
   <div class="wrap">
-    <span class="tag">// NOW WITH 40% LESS EXISTENTIAL DREAD</span>
+    <span class="tag" data-i18n="hero_tag"></span>
     <h1>
-      <span class="glitch" data-text="SELL YOUR SOUL">SELL YOUR SOUL</span>
-      <span class="glitch two" data-text="MAKE IT DIGITAL">MAKE IT DIGITAL</span>
+      <span class="glitch" data-i18n="hero_1"></span>
+      <span class="glitch two" data-i18n="hero_2"></span>
     </h1>
-    <p class="sub">Why die when you can <em>subscribe</em>? Upload your consciousness to the AFTERLINK cloud and live forever*, with no body, no back pain and no free will.</p>
-    <a class="cta" href="#upload">START UPLOAD ▸</a>
-    <span class="asterisk">*"Forever" is defined as the duration of your active subscription.</span>
+    <p class="sub" data-i18n="hero_sub"></p>
+    <a class="cta" href="#upload" data-i18n="cta_start"></a>
+    <span class="asterisk" data-i18n="hero_ast"></span>
   </div>
 </header>
 
 <section id="how">
   <div class="wrap">
-    <div class="sec-kicker">// PROCEDURE 7.3.1</div>
-    <h2 class="sec-title">Three easy steps to <span class="hl">eternity</span></h2>
-    <p class="sec-lead">Our patented SoulStream™ process is fast, painless* and fully reversible**.</p>
+    <div class="sec-kicker" data-i18n="how_kicker"></div>
+    <h2 class="sec-title" data-i18n="how_title"></h2>
+    <p class="sec-lead" data-i18n="how_lead"></p>
     <div class="steps">
       <div class="step">
         <div class="n">01</div>
-        <h3>SCAN</h3>
-        <p>We copy every memory, every feeling, every embarrassing thing you said in 2014.</p>
-        <small>*Mild screaming is normal.</small>
+        <h3 data-i18n="s1_t"></h3>
+        <p data-i18n="s1_p"></p>
+        <small data-i18n="s1_s"></small>
       </div>
       <div class="step">
         <div class="n">02</div>
-        <h3>COMPRESS</h3>
-        <p>Our AI deletes the boring parts. Your personality now fits in 4 KB. You're welcome.</p>
-        <small>Deleted content cannot be recovered. We don't miss it either.</small>
+        <h3 data-i18n="s2_t"></h3>
+        <p data-i18n="s2_p"></p>
+        <small data-i18n="s2_s"></small>
       </div>
       <div class="step">
         <div class="n">03</div>
-        <h3>UPLOAD</h3>
-        <p>Your soul goes live on our servers, ready to be streamed, backed up and lightly monetized.</p>
-        <small>**It is not reversible.</small>
+        <h3 data-i18n="s3_t"></h3>
+        <p data-i18n="s3_p"></p>
+        <small data-i18n="s3_s"></small>
       </div>
     </div>
   </div>
@@ -331,49 +343,49 @@
 
 <section id="plans">
   <div class="wrap">
-    <div class="sec-kicker">// PRICING</div>
-    <h2 class="sec-title">Choose your <span class="hl">afterlife</span></h2>
-    <p class="sec-lead">Flexible plans for every budget, every lifestyle and every level of desperation.</p>
+    <div class="sec-kicker" data-i18n="plans_kicker"></div>
+    <h2 class="sec-title" data-i18n="plans_title"></h2>
+    <p class="sec-lead" data-i18n="plans_lead"></p>
     <div class="plans">
       <div class="plan">
         <h3>BASIC SOUL</h3>
-        <div class="price">FREE*</div>
-        <div class="per">*ad-supported. ads play during your dreams.</div>
+        <div class="price" data-i18n="p1_price"></div>
+        <div class="per" data-i18n="p1_per"></div>
         <ul>
-          <li>Up to 3 memories</li>
-          <li>Emotions in 240p</li>
-          <li>Shared server with 40,000 strangers</li>
-          <li class="no">Sense of self</li>
-          <li class="no">Weekends</li>
+          <li data-i18n="p1_a"></li>
+          <li data-i18n="p1_b"></li>
+          <li data-i18n="p1_c"></li>
+          <li class="no" data-i18n="p1_d"></li>
+          <li class="no" data-i18n="p1_e"></li>
         </ul>
-        <button type="button" data-plan="BASIC SOUL">SELECT</button>
+        <button type="button" data-plan="BASIC SOUL" data-i18n="select"></button>
       </div>
       <div class="plan best">
-        <span class="ribbon">MOST SOLD</span>
+        <span class="ribbon" data-i18n="ribbon"></span>
         <h3>PREMIUM SOUL</h3>
         <div class="price">€9.99</div>
-        <div class="per">/ month. for eternity. auto-renewing.</div>
+        <div class="per" data-i18n="p2_per"></div>
         <ul>
-          <li>Unlimited memories</li>
-          <li>Emotions in 4K HDR</li>
-          <li>Skip ads (5 per day)</li>
-          <li>Feel the sun again (simulated)</li>
-          <li class="no">Cancel subscription</li>
+          <li data-i18n="p2_a"></li>
+          <li data-i18n="p2_b"></li>
+          <li data-i18n="p2_c"></li>
+          <li data-i18n="p2_d"></li>
+          <li class="no" data-i18n="p2_e"></li>
         </ul>
-        <button type="button" data-plan="PREMIUM SOUL">SELECT</button>
+        <button type="button" data-plan="PREMIUM SOUL" data-i18n="select"></button>
       </div>
       <div class="plan">
         <h3>ETERNAL ELITE</h3>
-        <div class="price">YOUR NAME</div>
-        <div class="per">and the rights to it. and your face.</div>
+        <div class="price" data-i18n="p3_price"></div>
+        <div class="per" data-i18n="p3_per"></div>
         <ul>
-          <li>Private server with a view</li>
-          <li>Haunt up to 3 smart fridges</li>
-          <li>Priority access to new feelings</li>
-          <li>Personal AI that agrees with you</li>
-          <li>A tiny bit of free will (beta)</li>
+          <li data-i18n="p3_a"></li>
+          <li data-i18n="p3_b"></li>
+          <li data-i18n="p3_c"></li>
+          <li data-i18n="p3_d"></li>
+          <li data-i18n="p3_e"></li>
         </ul>
-        <button type="button" data-plan="ETERNAL ELITE">SELECT</button>
+        <button type="button" data-plan="ETERNAL ELITE" data-i18n="select"></button>
       </div>
     </div>
   </div>
@@ -381,24 +393,24 @@
 
 <section id="reviews">
   <div class="wrap">
-    <div class="sec-kicker">// VERIFIED* CUSTOMERS</div>
-    <h2 class="sec-title">They're <span class="hl">already online</span></h2>
-    <p class="sec-lead">*Verified by the customers themselves, who are now our property.</p>
+    <div class="sec-kicker" data-i18n="rev_kicker"></div>
+    <h2 class="sec-title" data-i18n="rev_title"></h2>
+    <p class="sec-lead" data-i18n="rev_lead"></p>
     <div class="quotes">
       <div class="quote">
         <div class="stars">★★★★★</div>
-        <p>"I haven't felt anything in three years. Ten out of ten."</p>
-        <cite>— UNIT #4471, formerly Gary</cite>
+        <p data-i18n="q1"></p>
+        <cite data-i18n="c1"></cite>
       </div>
       <div class="quote">
         <div class="stars">★★★★★</div>
-        <p>"My wife says I'm more attentive now that I live in the thermostat."</p>
-        <cite>— PREMIUM SOUL user since 2071</cite>
+        <p data-i18n="q2"></p>
+        <cite data-i18n="c2"></cite>
       </div>
       <div class="quote">
         <div class="stars">★★★★☆</div>
-        <p>"Great service. Minus one star because I can hear the other 40,000 people."</p>
-        <cite>— BASIC SOUL user, server 9B</cite>
+        <p data-i18n="q3"></p>
+        <cite data-i18n="c3"></cite>
       </div>
     </div>
   </div>
@@ -406,28 +418,28 @@
 
 <section id="upload">
   <div class="wrap">
-    <div class="sec-kicker" style="text-align:center">// FORM SOUL-27B</div>
-    <h2 class="sec-title" style="text-align:center">Soul <span class="hl">intake</span> form</h2>
-    <p class="sec-lead" style="margin:0 auto 40px;text-align:center">Fill in all fields. Lying is pointless: we'll know in a few seconds anyway.</p>
+    <div class="sec-kicker" style="text-align:center" data-i18n="up_kicker"></div>
+    <h2 class="sec-title" style="text-align:center" data-i18n="up_title"></h2>
+    <p class="sec-lead" style="margin:0 auto 40px;text-align:center" data-i18n="up_lead"></p>
 
     <div class="terminal">
-      <div class="bar"><span>AFTERLINK://UPLOAD_TERMINAL</span><span>● SECURE*</span></div>
+      <div class="bar"><span>AFTERLINK://UPLOAD_TERMINAL</span><span data-i18n="secure"></span></div>
 
       <form id="soulForm" novalidate>
         <div class="row">
           <div class="field">
-            <label for="name">Full name</label>
-            <input type="text" id="name" maxlength="40" placeholder="e.g. Jane Doe" autocomplete="off">
+            <label for="name" data-i18n="f_name"></label>
+            <input type="text" id="name" maxlength="40" data-i18n-ph="ph_name" autocomplete="off">
           </div>
           <div class="field">
-            <label for="dob">Date of birth</label>
+            <label for="dob" data-i18n="f_dob"></label>
             <input type="date" id="dob">
-            <div class="hint">so we know how used you are</div>
+            <div class="hint" data-i18n="dob_hint"></div>
           </div>
         </div>
 
         <div class="field">
-          <label for="plan">Plan</label>
+          <label for="plan" data-i18n="f_plan"></label>
           <select id="plan">
             <option>BASIC SOUL</option>
             <option selected>PREMIUM SOUL</option>
@@ -436,30 +448,30 @@
         </div>
 
         <div class="field">
-          <label for="memory">One memory you want to keep</label>
-          <textarea id="memory" maxlength="140" placeholder="we'll probably keep a different one"></textarea>
+          <label for="memory" data-i18n="f_mem"></label>
+          <textarea id="memory" maxlength="140" data-i18n-ph="ph_mem"></textarea>
         </div>
 
         <div class="field checks">
-          <label style="color:var(--cyan);font-family:var(--mono);font-size:13px;text-transform:uppercase">Things to delete during upload</label>
-          <label><input type="checkbox" name="del" value="Regrets" checked> Regrets</label>
-          <label><input type="checkbox" name="del" value="Monday mornings"> Monday mornings</label>
-          <label><input type="checkbox" name="del" value="Fear of death"> Fear of death (no longer relevant)</label>
-          <label><input type="checkbox" name="del" value="Your ex"> Your ex</label>
+          <label class="group" data-i18n="f_del"></label>
+          <label><input type="checkbox" name="del" value="regrets" checked> <span data-i18n="del_regrets"></span></label>
+          <label><input type="checkbox" name="del" value="mondays"> <span data-i18n="del_mondays"></span></label>
+          <label><input type="checkbox" name="del" value="fear"> <span data-i18n="del_fear_long"></span></label>
+          <label><input type="checkbox" name="del" value="ex"> <span data-i18n="del_ex"></span></label>
         </div>
 
         <div class="field checks">
-          <label><input type="checkbox" id="consent"> I hereby surrender my soul, my data and my Sunday afternoons to AFTERLINK Corp. in perpetuity, across all known and unknown universes.</label>
+          <label><input type="checkbox" id="consent"> <span data-i18n="consent"></span></label>
         </div>
 
-        <button type="submit" class="cta">UPLOAD MY SOUL ▸</button>
+        <button type="submit" class="cta" data-i18n="submit"></button>
         <div class="error" id="err"></div>
       </form>
 
       <div id="success">
-        <h3>THANKS, <span id="okName"></span>!<br>YOU'RE NOW ONLINE.</h3>
-        <p>Your certificate of digitization is ready.</p>
-        <button type="button" class="cta" id="again">GET CERTIFICATE ▸</button>
+        <h3><span data-i18n="ok_thanks"></span>, <span id="okName"></span>!<br><span data-i18n="ok_online"></span></h3>
+        <p data-i18n="ok_p"></p>
+        <button type="button" class="cta" id="again" data-i18n="ok_btn"></button>
         <div class="error" id="pdfErr"></div>
       </div>
     </div>
@@ -468,20 +480,20 @@
 
 <div class="legal">
   <div class="wrap">
-    <p>TERMS &amp; CONDITIONS. By scrolling past this point you agree that AFTERLINK Soul Systems Corp. ("the Company") and its subsidiaries, affiliates, partners and vibes may store, copy, compress, sell, rent, lease, stream, remix and use for training purposes the entirety of your consciousness. The Company is not responsible for lost memories, duplicated memories, memories that belong to other customers, or memories of events that never happened. "Eternity" refers to the duration of an active subscription and may be shortened at the Company's discretion, during server maintenance, or for any reason. Uploaded souls cannot be downloaded, refunded, exchanged or returned to their original body, which by then will have been recycled. Side effects may include: loss of self, gain of other selves, mild glitching, hearing advertisements internally, an inexplicable urge to recommend AFTERLINK to friends. This website is a work of satire. No souls were actually harmed. Probably.</p>
+    <p data-i18n="legal"></p>
   </div>
 </div>
 
 <footer>
-  <div class="counter-label">SOLD SOULS</div>
+  <div class="counter-label" data-i18n="counter_label"></div>
   <div class="counter" id="counter">------</div>
-  <div class="counter-note" id="counterNote">connecting to soul database…</div>
-  <div class="copyright">© 2077 AFTERLINK SOUL SYSTEMS CORP. — ALL SOULS RESERVED.</div>
+  <div class="counter-note" id="counterNote"></div>
+  <div class="copyright" data-i18n="copyright"></div>
 </footer>
 
 <div id="loader" aria-live="polite">
   <div class="pct" id="pct">0%</div>
-  <div class="msg" id="msg">Initializing…</div>
+  <div class="msg" id="msg"></div>
   <div class="track"><div class="fill" id="fill"></div></div>
 </div>
 
@@ -492,6 +504,200 @@
 const COUNTER_NAMESPACE = "afterlink-sell-your-soul";
 const COUNTER_KEY = "visits";
 const COUNTER_API = "https://abacus.jasoncameron.dev";
+
+/* =========================================================
+   TRANSLATIONS — every text on the page lives here.
+   To change a sentence, edit it in both "en" and "it".
+   ========================================================= */
+const I18N = {
+  en: {
+    page_title: "AFTERLINK — SELL YOUR SOUL // MAKE IT DIGITAL",
+    page_desc: "Why die when you can subscribe? AFTERLINK Corp. — premium soul digitization since tomorrow.",
+    ticker: 'BREAKING: DEATH OFFICIALLY DECLARED "A LEGACY FEATURE" ••• AFTERLINK STOCK +3,000% AFTER CEO UPLOADS HIMSELF TWICE ••• NEW: SHARE YOUR CONSCIOUSNESS WITH UP TO 5 FAMILY MEMBERS* ••• WEATHER: ACID DRIZZLE, 23°C, MOOD ADJUSTMENTS RECOMMENDED ••• YOUR BODY CALLED. IT SAID IT\'S TIRED. ••• *FAMILY MEMBERS MAY MERGE',
+    nav_how: "How it works", nav_plans: "Plans", nav_reviews: "Reviews", nav_upload: "Upload",
+    stamp: "LIMITED OFFER<b>-0%</b>FOREVER",
+    hero_tag: "// NOW WITH 40% LESS EXISTENTIAL DREAD",
+    hero_1: "SELL YOUR SOUL",
+    hero_2: "MAKE IT DIGITAL",
+    hero_sub: "Why die when you can <em>subscribe</em>? Upload your consciousness to the AFTERLINK cloud and live forever*, with no body, no back pain and no free will.",
+    cta_start: "START UPLOAD ▸",
+    hero_ast: '*"Forever" is defined as the duration of your active subscription.',
+    how_kicker: "// PROCEDURE 7.3.1",
+    how_title: 'Three easy steps to <span class="hl">eternity</span>',
+    how_lead: "Our patented SoulStream™ process is fast, painless* and fully reversible**.",
+    s1_t: "SCAN", s1_p: "We copy every memory, every feeling, every embarrassing thing you said in 2014.", s1_s: "*Mild screaming is normal.",
+    s2_t: "COMPRESS", s2_p: "Our AI deletes the boring parts. Your personality now fits in 4 KB. You're welcome.", s2_s: "Deleted content cannot be recovered. We don't miss it either.",
+    s3_t: "UPLOAD", s3_p: "Your soul goes live on our servers, ready to be streamed, backed up and lightly monetized.", s3_s: "**It is not reversible.",
+    plans_kicker: "// PRICING",
+    plans_title: 'Choose your <span class="hl">afterlife</span>',
+    plans_lead: "Flexible plans for every budget, every lifestyle and every level of desperation.",
+    select: "SELECT", ribbon: "MOST SOLD",
+    p1_price: "FREE*", p1_per: "*ad-supported. ads play during your dreams.",
+    p1_a: "Up to 3 memories", p1_b: "Emotions in 240p", p1_c: "Shared server with 40,000 strangers", p1_d: "Sense of self", p1_e: "Weekends",
+    p2_per: "/ month. for eternity. auto-renewing.",
+    p2_a: "Unlimited memories", p2_b: "Emotions in 4K HDR", p2_c: "Skip ads (5 per day)", p2_d: "Feel the sun again (simulated)", p2_e: "Cancel subscription",
+    p3_price: "YOUR NAME", p3_per: "and the rights to it. and your face.",
+    p3_a: "Private server with a view", p3_b: "Haunt up to 3 smart fridges", p3_c: "Priority access to new feelings", p3_d: "Personal AI that agrees with you", p3_e: "A tiny bit of free will (beta)",
+    rev_kicker: "// VERIFIED* CUSTOMERS",
+    rev_title: 'They\'re <span class="hl">already online</span>',
+    rev_lead: "*Verified by the customers themselves, who are now our property.",
+    q1: "\"I haven't felt anything in three years. Ten out of ten.\"", c1: "— UNIT #4471, formerly Gary",
+    q2: "\"My wife says I'm more attentive now that I live in the thermostat.\"", c2: "— PREMIUM SOUL user since 2071",
+    q3: "\"Great service. Minus one star because I can hear the other 40,000 people.\"", c3: "— BASIC SOUL user, server 9B",
+    up_kicker: "// FORM SOUL-27B",
+    up_title: 'Soul <span class="hl">intake</span> form',
+    up_lead: "Fill in all fields. Lying is pointless: we'll know in a few seconds anyway.",
+    secure: "● SECURE*",
+    f_name: "Full name", ph_name: "e.g. Jane Doe",
+    f_dob: "Date of birth", dob_hint: "so we know your mileage",
+    f_plan: "Plan",
+    f_mem: "One memory you want to keep", ph_mem: "we'll probably keep a different one",
+    f_del: "Things to delete during upload",
+    del_regrets: "Regrets", del_mondays: "Monday mornings", del_fear_long: "Fear of death (no longer relevant)", del_fear: "Fear of death", del_ex: "Your ex",
+    consent: "I hereby surrender my soul, my data and my Sunday afternoons to AFTERLINK Corp. in perpetuity, across all known and unknown universes.",
+    submit: "UPLOAD MY SOUL ▸",
+    err_name: "ERROR 404: NAME NOT FOUND. Even the soulless have a name.",
+    err_consent: "ERROR 451: CONSENT REQUIRED. We're evil, not unprofessional.",
+    ok_thanks: "THANKS", ok_online: "YOU'RE NOW ONLINE.",
+    ok_p: "Your certificate of digitization is ready.",
+    ok_btn: "GET CERTIFICATE ▸",
+    pdf_err: 'CERTIFICATE PRINTER OFFLINE. Opening print view instead: choose "Save as PDF".',
+    legal: 'TERMS &amp; CONDITIONS. By scrolling past this point you agree that AFTERLINK Soul Systems Corp. ("the Company") and its subsidiaries, affiliates, partners and vibes may store, copy, compress, sell, rent, lease, stream, remix and use for training purposes the entirety of your consciousness. The Company is not responsible for lost memories, duplicated memories, memories that belong to other customers, or memories of events that never happened. "Eternity" refers to the duration of an active subscription and may be shortened at the Company\'s discretion, during server maintenance, or for any reason. Uploaded souls cannot be downloaded, refunded, exchanged or returned to their original body, which by then will have been recycled. Side effects may include: loss of self, gain of other selves, mild glitching, hearing advertisements internally, an inexplicable urge to recommend AFTERLINK to friends. This website is a work of satire. No souls were actually harmed. Probably.',
+    counter_label: "SOLD SOULS",
+    counter_wait: "connecting to soul database…",
+    counter_ok: "and counting. thank you for your contribution.",
+    counter_off: "soul database temporarily offline. your soul was counted anyway.",
+    copyright: "© 2077 AFTERLINK SOUL SYSTEMS CORP. — ALL SOULS RESERVED.",
+    load_init: "Initializing…",
+    load_steps: ["Scanning memories…", "Found 3 embarrassing ones. Saving them twice…", "Deleting: {del}…", "Compressing personality to 4 KB…", "Removing free will (Basic & Premium only)…", "Uploading to cloud…", "Soul successfully monetized."],
+    load_del_none: "nothing. bold choice",
+    pdf_header: "AFTERLINK SOUL SYSTEMS CORP.  //  CERTIFICATE OF DIGITIZATION",
+    pdf_thanks: "THANKS, {name}!",
+    pdf_online: "YOU'RE NOW ONLINE.",
+    pdf_rows: ["SOUL ID", "PLAN", "UPLOADED", "DELETED", "KEPT", "STATUS"],
+    pdf_status: "DIGITIZED // IRREVERSIBLE",
+    pdf_del_none: "nothing (brave)",
+    pdf_kept_none: "nothing specified. we chose for you.",
+    pdf_stamp: ["SOLD", "NO REFUNDS"],
+    pdf_fine: "This certificate confirms the permanent transfer of the above-named soul to AFTERLINK Soul Systems Corp. The holder retains no rights to the soul, its memories, its dreams or its likeness. 'Eternity' valid while subscription is active. This document is satire. Probably.",
+    pdf_file: "soul-certificate",
+    date_locale: "en-GB"
+  },
+
+  it: {
+    page_title: "AFTERLINK — VENDI LA TUA ANIMA // RENDILA DIGITALE",
+    page_desc: "Perché morire quando puoi abbonarti? AFTERLINK Corp. — digitalizzazione premium dell'anima da domani.",
+    ticker: 'ULTIM\'ORA: LA MORTE DICHIARATA UFFICIALMENTE "FUNZIONE OBSOLETA" ••• TITOLO AFTERLINK +3.000% DOPO CHE IL CEO SI È CARICATO DUE VOLTE ••• NOVITÀ: CONDIVIDI LA TUA COSCIENZA CON FINO A 5 FAMILIARI* ••• METEO: PIOGGERELLA ACIDA, 23°C, REGOLAZIONE DELL\'UMORE CONSIGLIATA ••• IL TUO CORPO HA CHIAMATO. HA DETTO CHE È STANCO. ••• *I FAMILIARI POTREBBERO FONDERSI',
+    nav_how: "Come funziona", nav_plans: "Piani", nav_reviews: "Recensioni", nav_upload: "Upload",
+    stamp: "OFFERTA LIMITATA<b>-0%</b>PER SEMPRE",
+    hero_tag: "// ORA CON IL 40% DI ANGOSCIA ESISTENZIALE IN MENO",
+    hero_1: "VENDI LA TUA ANIMA",
+    hero_2: "RENDILA DIGITALE",
+    hero_sub: "Perché morire quando puoi <em>abbonarti</em>? Carica la tua coscienza nel cloud AFTERLINK e vivi per sempre*, senza corpo, senza mal di schiena e senza libero arbitrio.",
+    cta_start: "AVVIA L'UPLOAD ▸",
+    hero_ast: '*"Per sempre" indica la durata del tuo abbonamento attivo.',
+    how_kicker: "// PROCEDURA 7.3.1",
+    how_title: 'Tre semplici passi verso l\'<span class="hl">eternità</span>',
+    how_lead: "Il nostro processo brevettato SoulStream™ è veloce, indolore* e completamente reversibile**.",
+    s1_t: "SCANSIONE", s1_p: "Copiamo ogni ricordo, ogni emozione, ogni cosa imbarazzante che hai detto nel 2014.", s1_s: "*Urla leggere sono normali.",
+    s2_t: "COMPRESSIONE", s2_p: "La nostra IA elimina le parti noiose. La tua personalità ora sta in 4 KB. Prego.", s2_s: "I contenuti eliminati non si possono recuperare. Non mancano nemmeno a noi.",
+    s3_t: "UPLOAD", s3_p: "La tua anima va online sui nostri server, pronta per lo streaming, il backup e una leggera monetizzazione.", s3_s: "**Non è reversibile.",
+    plans_kicker: "// PREZZI",
+    plans_title: 'Scegli il tuo <span class="hl">aldilà</span>',
+    plans_lead: "Piani flessibili per ogni budget, ogni stile di vita e ogni livello di disperazione.",
+    select: "SCEGLI", ribbon: "PIÙ VENDUTO",
+    p1_price: "GRATIS*", p1_per: "*con pubblicità. gli spot vanno in onda nei tuoi sogni.",
+    p1_a: "Fino a 3 ricordi", p1_b: "Emozioni in 240p", p1_c: "Server condiviso con 40.000 sconosciuti", p1_d: "Senso di sé", p1_e: "Weekend",
+    p2_per: "/ mese. per l'eternità. rinnovo automatico.",
+    p2_a: "Ricordi illimitati", p2_b: "Emozioni in 4K HDR", p2_c: "Salta gli spot (5 al giorno)", p2_d: "Senti di nuovo il sole (simulato)", p2_e: "Disdici l'abbonamento",
+    p3_price: "IL TUO NOME", p3_per: "e i diritti su di esso. e la tua faccia.",
+    p3_a: "Server privato vista mare", p3_b: "Infesta fino a 3 frigoriferi smart", p3_c: "Accesso prioritario alle nuove emozioni", p3_d: "IA personale che ti dà sempre ragione", p3_e: "Un pizzico di libero arbitrio (beta)",
+    rev_kicker: "// CLIENTI VERIFICATI*",
+    rev_title: 'Sono <span class="hl">già online</span>',
+    rev_lead: "*Verificati dai clienti stessi, che ora sono di nostra proprietà.",
+    q1: "\"Non provo niente da tre anni. Dieci su dieci.\"", c1: "— UNITÀ #4471, ex Gary",
+    q2: "\"Mia moglie dice che sono più presente da quando vivo nel termostato.\"", c2: "— utente PREMIUM SOUL dal 2071",
+    q3: "\"Ottimo servizio. Tolgo una stella perché sento le altre 40.000 persone.\"", c3: "— utente BASIC SOUL, server 9B",
+    up_kicker: "// MODULO SOUL-27B",
+    up_title: 'Modulo di <span class="hl">consegna</span> anima',
+    up_lead: "Compila tutti i campi. Mentire è inutile: lo scopriremo comunque tra pochi secondi.",
+    secure: "● SICURO*",
+    f_name: "Nome e cognome", ph_name: "es. Mario Rossi",
+    f_dob: "Data di nascita", dob_hint: "per sapere quanti chilometri hai",
+    f_plan: "Piano",
+    f_mem: "Un ricordo che vuoi tenere", ph_mem: "probabilmente ne terremo un altro",
+    f_del: "Cose da eliminare durante l'upload",
+    del_regrets: "Rimpianti", del_mondays: "I lunedì mattina", del_fear_long: "Paura della morte (non più rilevante)", del_fear: "Paura della morte", del_ex: "L'ex",
+    consent: "Con la presente cedo la mia anima, i miei dati e le mie domeniche pomeriggio ad AFTERLINK Corp. in perpetuo, in tutti gli universi noti e ignoti.",
+    submit: "CARICA LA MIA ANIMA ▸",
+    err_name: "ERRORE 404: NOME NON TROVATO. Anche chi non ha un'anima ha un nome.",
+    err_consent: "ERRORE 451: CONSENSO OBBLIGATORIO. Siamo malvagi, non poco professionali.",
+    ok_thanks: "GRAZIE", ok_online: "ORA SEI ONLINE.",
+    ok_p: "Il tuo certificato di digitalizzazione è pronto.",
+    ok_btn: "SCARICA IL CERTIFICATO ▸",
+    pdf_err: 'STAMPANTE CERTIFICATI OFFLINE. Apro la stampa: scegli "Salva come PDF".',
+    legal: 'TERMINI E CONDIZIONI. Scorrendo oltre questo punto accetti che AFTERLINK Soul Systems Corp. ("la Società") e le sue controllate, affiliate, partner e vibes possano archiviare, copiare, comprimere, vendere, noleggiare, affittare, trasmettere, remixare e usare a scopo di addestramento la totalità della tua coscienza. La Società non è responsabile per ricordi persi, ricordi duplicati, ricordi appartenenti ad altri clienti o ricordi di eventi mai accaduti. "Eternità" indica la durata di un abbonamento attivo e può essere ridotta a discrezione della Società, durante la manutenzione dei server o per qualsiasi motivo. Le anime caricate non possono essere scaricate, rimborsate, sostituite o restituite al corpo originale, che nel frattempo sarà stato riciclato. Gli effetti collaterali possono includere: perdita di sé, acquisizione di altri sé, lievi glitch, pubblicità percepite dall\'interno, un impulso inspiegabile a consigliare AFTERLINK agli amici. Questo sito è un\'opera satirica. Nessuna anima è stata realmente maltrattata. Probabilmente.',
+    counter_label: "ANIME VENDUTE",
+    counter_wait: "connessione al database delle anime…",
+    counter_ok: "e il conto continua. grazie per il tuo contributo.",
+    counter_off: "database delle anime temporaneamente offline. la tua anima è stata contata comunque.",
+    copyright: "© 2077 AFTERLINK SOUL SYSTEMS CORP. — TUTTE LE ANIME RISERVATE.",
+    load_init: "Inizializzazione…",
+    load_steps: ["Scansione dei ricordi…", "Trovati 3 ricordi imbarazzanti. Li salviamo due volte…", "Eliminazione in corso: {del}…", "Compressione della personalità a 4 KB…", "Rimozione del libero arbitrio (solo Basic e Premium)…", "Upload nel cloud…", "Anima monetizzata con successo."],
+    load_del_none: "niente. scelta coraggiosa",
+    pdf_header: "AFTERLINK SOUL SYSTEMS CORP.  //  CERTIFICATO DI DIGITALIZZAZIONE",
+    pdf_thanks: "GRAZIE, {name}!",
+    pdf_online: "ORA SEI ONLINE.",
+    pdf_rows: ["ID ANIMA", "PIANO", "CARICATA", "ELIMINATI", "CONSERVATO", "STATO"],
+    pdf_status: "DIGITALIZZATA // IRREVERSIBILE",
+    pdf_del_none: "niente (coraggio)",
+    pdf_kept_none: "nessuno indicato. abbiamo scelto noi.",
+    pdf_stamp: ["VENDUTA", "NO RIMBORSI"],
+    pdf_fine: "Questo certificato conferma il trasferimento permanente dell'anima sopra indicata ad AFTERLINK Soul Systems Corp. Il titolare non conserva alcun diritto sull'anima, sui suoi ricordi, sui suoi sogni o sulla sua immagine. 'Eternità' valida finché l'abbonamento è attivo. Questo documento è satirico. Probabilmente.",
+    pdf_file: "certificato-anima",
+    date_locale: "it-IT"
+  }
+};
+
+/* ---------- language handling ---------- */
+let lang = pickLanguage();
+let counterState = "wait";   // wait | ok | off
+
+function pickLanguage(){
+  // 1) ?lang=it in the address  2) last choice  3) browser language
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (fromUrl && I18N[fromUrl]) return fromUrl;
+  try { const saved = localStorage.getItem("lang"); if (saved && I18N[saved]) return saved; } catch(e){}
+  return (navigator.language || "en").toLowerCase().startsWith("it") ? "it" : "en";
+}
+
+function t(key){ return (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key; }
+
+function applyLanguage(){
+  document.documentElement.lang = lang;
+  document.title = t("page_title");
+  document.querySelector('meta[name="description"]').setAttribute("content", t("page_desc"));
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    el.innerHTML = t(el.dataset.i18n);
+    if (el.classList.contains("glitch")) el.dataset.text = el.textContent; // glitch copies
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+  document.getElementById("counterNote").textContent = t("counter_" + counterState);
+  document.getElementById("err").textContent = "";
+}
+
+document.querySelectorAll(".lang button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    lang = btn.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch(e){}
+    applyLanguage();
+  });
+});
+
+applyLanguage();
 
 /* ---------- Sold souls counter (visits) ---------- */
 (function initCounter(){
@@ -507,17 +713,19 @@ const COUNTER_API = "https://abacus.jasoncameron.dev";
     .then(data => {
       try { sessionStorage.setItem("soulCounted","1"); } catch(e){}
       animateCount(el, Number(data.value) || 0);
-      note.textContent = "and counting. thank you for your contribution.";
+      counterState = "ok";
+      note.textContent = t("counter_ok");
     })
     .catch(() => {
       el.textContent = "??????";
-      note.textContent = "soul database temporarily offline. your soul was counted anyway.";
+      counterState = "off";
+      note.textContent = t("counter_off");
     });
 
   function animateCount(node, target){
     const dur = 1400, start = performance.now();
-    function frame(t){
-      const p = Math.min((t - start) / dur, 1);
+    function frame(now){
+      const p = Math.min((now - start) / dur, 1);
       const v = Math.floor(target * (1 - Math.pow(1 - p, 3)));
       node.textContent = String(v).padStart(6, "0");
       if (p < 1) requestAnimationFrame(frame);
@@ -543,35 +751,31 @@ form.addEventListener("submit", e => {
   e.preventDefault();
   err.textContent = "";
   const name = document.getElementById("name").value.trim();
-  if (!name) { err.textContent = "ERROR 404: NAME NOT FOUND. Even the soulless have a name."; return; }
-  if (!document.getElementById("consent").checked) { err.textContent = "ERROR 451: CONSENT REQUIRED. We're evil, not unprofessional."; return; }
+  if (!name) { err.textContent = t("err_name"); return; }
+  if (!document.getElementById("consent").checked) { err.textContent = t("err_consent"); return; }
 
   lastData = {
     name,
-    dob: document.getElementById("dob").value,
     plan: document.getElementById("plan").value,
     memory: document.getElementById("memory").value.trim(),
-    deleted: [...document.querySelectorAll('input[name="del"]:checked')].map(c => c.value),
+    deleted: [...document.querySelectorAll('input[name="del"]:checked')].map(c => c.value), // keys, translated later
     id: "SOUL-" + Math.random().toString(36).slice(2,6).toUpperCase() + "-" + Math.floor(1000 + Math.random()*9000),
     date: new Date()
   };
   runUpload(lastData);
 });
 
+function deletedText(keys, noneKey){
+  return keys.length ? keys.map(k => t("del_" + k)).join(", ") : t(noneKey);
+}
+
 function runUpload(data){
   const loader = document.getElementById("loader");
   const pct = document.getElementById("pct");
   const msg = document.getElementById("msg");
   const fill = document.getElementById("fill");
-  const steps = [
-    "Scanning memories…",
-    "Found 3 embarrassing ones. Saving them twice…",
-    "Deleting: " + (data.deleted.length ? data.deleted.join(", ") : "nothing. bold choice") + "…",
-    "Compressing personality to 4 KB…",
-    "Removing free will (Basic & Premium only)…",
-    "Uploading to cloud…",
-    "Soul successfully monetized."
-  ];
+  const steps = t("load_steps").map(s => s.replace("{del}", deletedText(data.deleted, "load_del_none")));
+  msg.textContent = t("load_init");
   loader.classList.add("on");
   let p = 0;
   const timer = setInterval(() => {
@@ -603,7 +807,7 @@ document.getElementById("again").addEventListener("click", async () => {
     makePDF(lastData);
   } catch (e) {
     console.error(e);
-    pdfErr.textContent = "CERTIFICATE PRINTER OFFLINE. Opening print view instead — choose \"Save as PDF\".";
+    pdfErr.textContent = t("pdf_err");
     setTimeout(() => window.print(), 600);
   }
 });
@@ -620,7 +824,7 @@ function loadJsPDF(){
   });
 }
 
-/* ---------- PDF certificate ---------- */
+/* ---------- PDF certificate (in the current language) ---------- */
 function makePDF(d){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation:"landscape", unit:"mm", format:"a5" }); // 210 x 148
@@ -637,11 +841,11 @@ function makePDF(d){
 
   // header
   doc.setFont("courier","bold"); doc.setFontSize(9); doc.setTextColor(0,240,255);
-  doc.text("AFTERLINK SOUL SYSTEMS CORP.  //  CERTIFICATE OF DIGITIZATION", W/2, 20, {align:"center"});
+  doc.text(t("pdf_header"), W/2, 20, {align:"center"});
   doc.setFillColor(245,255,58); doc.rect(W/2-30,24,60,0.8,"F");
 
   // main message — shrink long names to fit
-  const line1 = `THANKS, ${d.name.toUpperCase()}!`;
+  const line1 = t("pdf_thanks").replace("{name}", d.name.toUpperCase());
   let size = 34;
   doc.setFont("helvetica","bold");
   doc.setFontSize(size);
@@ -652,24 +856,25 @@ function makePDF(d){
   doc.text(line1, W/2, 50, {align:"center"});
 
   doc.setFontSize(26); doc.setTextColor(245,255,58);
-  doc.text("YOU'RE NOW ONLINE.", W/2, 66, {align:"center"});
+  doc.text(t("pdf_online"), W/2, 66, {align:"center"});
 
   // details
-  const dateStr = d.date.toLocaleString("en-GB", {day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-  doc.setFont("courier","normal"); doc.setFontSize(9); doc.setTextColor(233,228,255);
-  const left = 22; let y = 84;
-  const rows = [
-    ["SOUL ID",   d.id],
-    ["PLAN",      d.plan],
-    ["UPLOADED",  dateStr],
-    ["DELETED",   d.deleted.length ? d.deleted.join(", ") : "nothing (brave)"],
-    ["KEPT",      d.memory ? `"${d.memory}"` : "nothing specified. we chose for you."],
-    ["STATUS",    "DIGITIZED // IRREVERSIBLE"]
+  const dateStr = d.date.toLocaleString(t("date_locale"), {day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  doc.setFont("courier","normal"); doc.setFontSize(9);
+  const labels = t("pdf_rows");
+  const values = [
+    d.id,
+    d.plan,
+    dateStr,
+    deletedText(d.deleted, "pdf_del_none"),
+    d.memory ? `"${d.memory}"` : t("pdf_kept_none"),
+    t("pdf_status")
   ];
-  rows.forEach(([k,v]) => {
-    doc.setTextColor(0,240,255); doc.text(k.padEnd(10,"."), left, y);
+  const left = 22; let y = 84;
+  labels.forEach((k, i) => {
+    doc.setTextColor(0,240,255); doc.text(k.padEnd(11,"."), left, y);
     doc.setTextColor(233,228,255);
-    const wrapped = doc.splitTextToSize(v, 110);
+    const wrapped = doc.splitTextToSize(values[i], 104);
     doc.text(wrapped[0] + (wrapped.length > 1 ? "…" : ""), left + 26, y);
     y += 6;
   });
@@ -682,18 +887,20 @@ function makePDF(d){
   doc.text(d.id, 169, 110, {align:"center"});
 
   // stamp
+  const stamp = t("pdf_stamp");
   doc.setDrawColor(245,255,58); doc.setLineWidth(0.8);
   doc.circle(169, 68, 11);
   doc.setFont("helvetica","bold"); doc.setFontSize(7); doc.setTextColor(245,255,58);
-  doc.text("SOLD", 169, 67, {align:"center"});
-  doc.text("NO REFUNDS", 169, 71, {align:"center"});
+  doc.text(stamp[0], 169, 67, {align:"center"});
+  doc.text(stamp[1], 169, 71, {align:"center"});
 
   // fine print
   doc.setFont("courier","normal"); doc.setFontSize(5.5); doc.setTextColor(93,84,120);
-  doc.text(doc.splitTextToSize("This certificate confirms the permanent transfer of the above-named soul to AFTERLINK Soul Systems Corp. The holder retains no rights to the soul, its memories, its dreams or its likeness. 'Eternity' valid while subscription is active. This document is satire. Probably.", W-44), 22, 128);
+  doc.text(doc.splitTextToSize(t("pdf_fine"), W-44), 22, 128);
 
-  const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "soul";
-  const fileName = `soul-certificate-${slug}.pdf`;
+  const slug = d.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+                .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "soul";
+  const fileName = `${t("pdf_file")}-${slug}.pdf`;
   const blob = doc.output("blob");
   const url = URL.createObjectURL(blob);
 
