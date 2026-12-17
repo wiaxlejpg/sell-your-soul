@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTERLINK — SELL YOUR SOUL // MAKE IT DIGITAL</title>
+<meta name="description" content="Why die when you can subscribe? AFTERLINK Corp. — premium soul digitization since tomorrow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<style>
+  :root{
+    --bg:#07040d;
+    --bg2:#110820;
+    --pink:#ff1f8f;
+    --cyan:#00f0ff;
+    --yellow:#f5ff3a;
+    --red:#ff3344;
+    --text:#e9e4ff;
+    --dim:#8a7fa8;
+    --mono:'Share Tech Mono', monospace;
+    --display:'Anton', Impact, sans-serif;
+    --body:'Rajdhani', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    font-size:18px;
+    line-height:1.45;
+    overflow-x:hidden;
+  }
+  /* ---------- CRT overlay ---------- */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:100;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px);
+    mix-blend-mode:multiply;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:101;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65));
+    animation:flicker 6s infinite steps(1);
+  }
+  @keyframes flicker{0%,100%{opacity:1}47%{opacity:.85}48%{opacity:1}82%{opacity:.9}83%{opacity:1}}
+
+  a{color:var(--cyan)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--yellow);color:#000;font-family:var(--mono);font-size:14px;
+    white-space:nowrap;overflow:hidden;padding:6px 0;border-bottom:2px solid #000;
+  }
+  .ticker span{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+  @keyframes tick{to{transform:translateX(-100%)}}
+
+  /* ---------- nav ---------- */
+  nav{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:18px 20px;max-width:1100px;margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display);font-size:28px;letter-spacing:2px;color:#fff;text-decoration:none;
+    text-shadow:0 0 6px var(--pink),0 0 18px var(--pink);
+  }
+  .logo small{font-family:var(--mono);font-size:11px;color:var(--cyan);display:block;letter-spacing:3px;text-shadow:none;margin-top:-4px}
+  nav ul{display:flex;gap:22px;list-style:none;font-family:var(--mono);font-size:14px}
+  nav ul a{color:var(--text);text-decoration:none;text-transform:uppercase}
+  nav ul a:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+  @media(max-width:700px){nav ul{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:88vh;display:flex;align-items:center;
+    padding:40px 0 80px;overflow:hidden;
+    background:
+      radial-gradient(circle at 80% 30%,rgba(255,31,143,.35),transparent 45%),
+      radial-gradient(circle at 15% 80%,rgba(0,240,255,.22),transparent 45%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+  }
+  .hero::before{ /* perspective grid */
+    content:"";position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,31,143,.35) 0 1px,transparent 1px 60px),
+      repeating-linear-gradient(0deg,rgba(255,31,143,.35) 0 1px,transparent 1px 60px);
+    transform:perspective(400px) rotateX(65deg);
+    mask-image:linear-gradient(to top,#000 20%,transparent);
+    -webkit-mask-image:linear-gradient(to top,#000 20%,transparent);
+    animation:grid 3s linear infinite;
+  }
+  @keyframes grid{to{background-position:0 60px,0 60px}}
+  .hero .wrap{position:relative;z-index:2}
+  .tag{
+    display:inline-block;font-family:var(--mono);font-size:13px;color:#000;background:var(--cyan);
+    padding:4px 10px;margin-bottom:22px;transform:skewX(-10deg);
+  }
+  .glitch{
+    position:relative;display:block;font-family:var(--display);text-transform:uppercase;
+    font-size:clamp(64px,14vw,170px);line-height:.88;color:#fff;
+    text-shadow:0 0 4px #fff,0 0 22px var(--pink),0 0 50px var(--pink);
+    transform:rotate(-2deg);
+  }
+  .glitch::before,.glitch::after{
+    content:attr(data-text);position:absolute;inset:0;overflow:hidden;
+  }
+  .glitch::before{color:var(--cyan);text-shadow:none;animation:g1 2.6s infinite steps(2);clip-path:inset(0 0 60% 0)}
+  .glitch::after{color:var(--pink);text-shadow:none;animation:g2 3.1s infinite steps(2);clip-path:inset(55% 0 0 0)}
+  @keyframes g1{0%,90%,100%{transform:none}92%{transform:translate(-6px,2px)}95%{transform:translate(5px,-2px)}}
+  @keyframes g2{0%,85%,100%{transform:none}87%{transform:translate(7px,1px)}91%{transform:translate(-4px,-1px)}}
+  .glitch.two{
+    font-size:clamp(40px,8.5vw,104px);color:var(--yellow);margin-top:10px;transform:rotate(-2deg) translateX(6%);
+    text-shadow:0 0 18px rgba(245,255,58,.6);
+  }
+  .hero p.sub{
+    margin-top:34px;max-width:560px;font-size:clamp(20px,2.4vw,26px);font-weight:700;
+  }
+  .hero p.sub em{color:var(--cyan);font-style:normal}
+  .cta{
+    display:inline-block;margin-top:28px;font-family:var(--display);font-size:26px;letter-spacing:2px;
+    color:#000;background:var(--pink);padding:14px 34px;text-decoration:none;border:none;cursor:pointer;
+    clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));
+    box-shadow:0 0 30px var(--pink);transition:transform .15s,background .15s;
+  }
+  .cta:hover{background:var(--yellow);transform:translateY(-2px) scale(1.02)}
+  .asterisk{display:block;margin-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .stamp{
+    position:absolute;right:4%;top:14%;z-index:3;
+    font-family:var(--mono);font-size:13px;text-align:center;color:var(--yellow);
+    border:2px solid var(--yellow);padding:14px 16px;transform:rotate(12deg);
+    box-shadow:0 0 18px rgba(245,255,58,.4) inset;
+  }
+  .stamp b{display:block;font-family:var(--display);font-size:38px;letter-spacing:1px}
+  @media(max-width:800px){.stamp{display:none}}
+
+  /* ---------- sections ---------- */
+  section{padding:90px 0;position:relative}
+  .sec-title{
+    font-family:var(--display);text-transform:uppercase;font-size:clamp(38px,6vw,64px);line-height:1;
+    margin-bottom:12px;color:#fff;
+  }
+  .sec-title .hl{color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+  .sec-kicker{font-family:var(--mono);color:var(--pink);font-size:14px;letter-spacing:3px;margin-bottom:8px}
+  .sec-lead{color:var(--dim);max-width:620px;margin-bottom:44px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .step{
+    background:linear-gradient(160deg,rgba(0,240,255,.08),rgba(255,31,143,.06));
+    border:1px solid rgba(0,240,255,.35);padding:26px;position:relative;
+  }
+  .step .n{font-family:var(--display);font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--pink)}
+  .step h3{font-family:var(--display);font-size:28px;letter-spacing:1px;margin:8px 0 6px;color:var(--yellow)}
+  .step p{font-size:17px}
+  .step small{display:block;margin-top:10px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+  /* ---------- plans ---------- */
+  #plans{background:var(--bg2)}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .plan{
+    border:2px solid var(--pink);padding:30px 26px;display:flex;flex-direction:column;
+    background:rgba(255,31,143,.04);position:relative;
+  }
+  .plan.best{border-color:var(--yellow);box-shadow:0 0 30px rgba(245,255,58,.25);transform:translateY(-8px)}
+  .plan .ribbon{
+    position:absolute;top:-14px;right:16px;background:var(--yellow);color:#000;
+    font-family:var(--mono);font-size:12px;padding:3px 10px;
+  }
+  .plan h3{font-family:var(--display);font-size:32px;letter-spacing:1px}
+  .plan .price{font-family:var(--display);font-size:46px;color:var(--cyan);margin:10px 0 2px;text-shadow:0 0 12px var(--cyan)}
+  .plan .per{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:18px}
+  .plan ul{list-style:none;margin-bottom:24px;flex:1}
+  .plan li{padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.12);font-size:17px}
+  .plan li::before{content:"▸ ";color:var(--pink)}
+  .plan li.no{color:var(--dim);text-decoration:line-through}
+  .plan button{
+    font-family:var(--display);font-size:20px;letter-spacing:1px;padding:12px;cursor:pointer;
+    background:transparent;color:#fff;border:2px solid currentColor;transition:.15s;
+  }
+  .plan button:hover{background:var(--pink);color:#000;border-color:var(--pink)}
+  .plan.best button{color:var(--yellow)}
+  .plan.best button:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+
+  /* ---------- testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .quote{border-left:4px solid var(--cyan);padding:18px 22px;background:rgba(0,240,255,.05)}
+  .quote p{font-size:20px;font-weight:700;margin-bottom:12px}
+  .quote cite{font-family:var(--mono);font-size:13px;color:var(--pink);font-style:normal}
+  .quote .stars{color:var(--yellow);letter-spacing:3px;font-size:14px}
+
+  /* ---------- form ---------- */
+  #upload{
+    background:
+      repeating-linear-gradient(45deg,rgba(255,31,143,.05) 0 12px,transparent 12px 24px),
+      var(--bg);
+  }
+  .terminal{
+    max-width:720px;margin:0 auto;border:2px solid var(--cyan);background:rgba(7,4,13,.92);
+    box-shadow:0 0 40px rgba(0,240,255,.25);
+  }
+  .terminal .bar{
+    background:var(--cyan);color:#000;font-family:var(--mono);font-size:13px;padding:6px 12px;
+    display:flex;justify-content:space-between;
+  }
+  .terminal form{padding:28px}
+  .field{margin-bottom:22px}
+  label{display:block;font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:1px;margin-bottom:6px;text-transform:uppercase}
+  input[type=text],input[type=date],select,textarea{
+    width:100%;background:#000;border:1px solid rgba(0,240,255,.4);color:#fff;
+    font-family:var(--mono);font-size:16px;padding:12px;outline:none;border-radius:0;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 12px rgba(255,31,143,.5)}
+  textarea{min-height:80px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:600px){.row{grid-template-columns:1fr}}
+  .checks label{
+    display:flex;gap:10px;align-items:flex-start;text-transform:none;color:var(--text);
+    font-family:var(--body);font-size:17px;letter-spacing:0;margin-bottom:8px;cursor:pointer;
+  }
+  .checks input{accent-color:var(--pink);margin-top:4px;width:18px;height:18px;flex:none}
+  .hint{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:4px}
+  .terminal .cta{width:100%;font-size:28px}
+  .error{color:var(--red);font-family:var(--mono);font-size:13px;margin-top:10px;min-height:1em}
+
+  /* ---------- success ---------- */
+  #success{display:none;padding:40px 28px;text-align:center}
+  #success h3{font-family:var(--display);font-size:clamp(34px,6vw,56px);color:#fff;text-shadow:0 0 18px var(--pink);line-height:1.05}
+  #success h3 span{color:var(--yellow)}
+  #success p{font-family:var(--mono);color:var(--cyan);margin:14px 0 24px}
+
+  /* ---------- loader ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:90;background:rgba(7,4,13,.96);display:none;
+    align-items:center;justify-content:center;flex-direction:column;padding:20px;
+  }
+  #loader.on{display:flex}
+  #loader .pct{font-family:var(--display);font-size:clamp(70px,16vw,150px);color:var(--pink);text-shadow:0 0 30px var(--pink);line-height:1}
+  #loader .msg{font-family:var(--mono);color:var(--cyan);font-size:16px;margin:14px 0 20px;min-height:1.4em;text-align:center}
+  #loader .track{width:min(520px,90vw);height:14px;border:2px solid var(--cyan);padding:2px}
+  #loader .fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--cyan) 0 10px,transparent 10px 13px)}
+
+  /* ---------- legal ---------- */
+  .legal{padding:40px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .legal p{font-family:var(--mono);font-size:10px;color:#5d5478;line-height:1.6;text-align:justify}
+
+  /* ---------- footer counter ---------- */
+  footer{
+    padding:70px 20px 50px;text-align:center;
+    background:linear-gradient(180deg,var(--bg),#000);border-top:2px solid var(--pink);
+  }
+  .counter-label{font-family:var(--mono);font-size:15px;color:var(--pink);letter-spacing:5px}
+  .counter{
+    font-family:var(--display);font-size:clamp(70px,15vw,150px);line-height:1;color:var(--yellow);
+    text-shadow:0 0 10px var(--yellow),0 0 40px rgba(245,255,58,.5);
+    font-variant-numeric:tabular-nums;letter-spacing:4px;margin:8px 0;
+  }
+  .counter-note{font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .copyright{margin-top:40px;font-family:var(--mono);font-size:12px;color:var(--dim)}
+
+  /* print fallback: only the "you're online" box */
+  @media print{
+    body::before,body::after,.ticker,nav,header,section:not(#upload),.legal,footer,#loader,
+    #upload .sec-kicker,#upload .sec-title,#upload .sec-lead,.terminal .bar,#again,#pdfErr{display:none!important}
+    body,#upload{background:#07040d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .terminal{box-shadow:none}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker"><span>
+  BREAKING: DEATH OFFICIALLY DECLARED "A LEGACY FEATURE" ••• AFTERLINK STOCK +3,000% AFTER CEO UPLOADS HIMSELF TWICE ••• NEW: SHARE YOUR CONSCIOUSNESS WITH UP TO 5 FAMILY MEMBERS* ••• WEATHER: ACID DRIZZLE, 23°C, MOOD ADJUSTMENTS RECOMMENDED ••• YOUR BODY CALLED. IT SAID IT'S TIRED. ••• *FAMILY MEMBERS MAY MERGE
+</span></div>
+
+<nav>
+  <a class="logo" href="#">AFTERLINK<small>SOUL SYSTEMS CORP.</small></a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#upload">Upload</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="stamp">LIMITED OFFER<b>-0%</b>FOREVER</div>
+  <div class="wrap">
+    <span class="tag">// NOW WITH 40% LESS EXISTENTIAL DREAD</span>
+    <h1>
+      <span class="glitch" data-text="SELL YOUR SOUL">SELL YOUR SOUL</span>
+      <span class="glitch two" data-text="MAKE IT DIGITAL">MAKE IT DIGITAL</span>
+    </h1>
+    <p class="sub">Why die when you can <em>subscribe</em>? Upload your consciousness to the AFTERLINK cloud and live forever*, with no body, no back pain and no free will.</p>
+    <a class="cta" href="#upload">START UPLOAD ▸</a>
+    <span class="asterisk">*"Forever" is defined as the duration of your active subscription.</span>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-kicker">// PROCEDURE 7.3.1</div>
+    <h2 class="sec-title">Three easy steps to <span class="hl">eternity</span></h2>
+    <p class="sec-lead">Our patented SoulStream™ process is fast, painless* and fully reversible**.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>SCAN</h3>
+        <p>We copy every memory, every feeling, every embarrassing thing you said in 2014.</p>
+        <small>*Mild screaming is normal.</small>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>COMPRESS</h3>
+        <p>Our AI deletes the boring parts. Your personality now fits in 4 KB. You're welcome.</p>
+        <small>Deleted content cannot be recovered. We don't miss it either.</small>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>UPLOAD</h3>
+        <p>Your soul goes live on our servers, ready to be streamed, backed up and lightly monetized.</p>
+        <small>**It is not reversible.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="sec-kicker">// PRICING</div>
+    <h2 class="sec-title">Choose your <span class="hl">afterlife</span></h2>
+    <p class="sec-lead">Flexible plans for every budget, every lifestyle and every level of desperation.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>BASIC SOUL</h3>
+        <div class="price">FREE*</div>
+        <div class="per">*ad-supported. ads play during your dreams.</div>
+        <ul>
+          <li>Up to 3 memories</li>
+          <li>Emotions in 240p</li>
+          <li>Shared server with 40,000 strangers</li>
+          <li class="no">Sense of self</li>
+          <li class="no">Weekends</li>
+        </ul>
+        <button type="button" data-plan="BASIC SOUL">SELECT</button>
+      </div>
+      <div class="plan best">
+        <span class="ribbon">MOST SOLD</span>
+        <h3>PREMIUM SOUL</h3>
+        <div class="price">€9.99</div>
+        <div class="per">/ month. for eternity. auto-renewing.</div>
+        <ul>
+          <li>Unlimited memories</li>
+          <li>Emotions in 4K HDR</li>
+          <li>Skip ads (5 per day)</li>
+          <li>Feel the sun again (simulated)</li>
+          <li class="no">Cancel subscription</li>
+        </ul>
+        <button type="button" data-plan="PREMIUM SOUL">SELECT</button>
+      </div>
+      <div class="plan">
+        <h3>ETERNAL ELITE</h3>
+        <div class="price">YOUR NAME</div>
+        <div class="per">and the rights to it. and your face.</div>
+        <ul>
+          <li>Private server with a view</li>
+          <li>Haunt up to 3 smart fridges</li>
+          <li>Priority access to new feelings</li>
+          <li>Personal AI that agrees with you</li>
+          <li>A tiny bit of free will (beta)</li>
+        </ul>
+        <button type="button" data-plan="ETERNAL ELITE">SELECT</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-kicker">// VERIFIED* CUSTOMERS</div>
+    <h2 class="sec-title">They're <span class="hl">already online</span></h2>
+    <p class="sec-lead">*Verified by the customers themselves, who are now our property.</p>
+    <div class="quotes">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"I haven't felt anything in three years. Ten out of ten."</p>
+        <cite>— UNIT #4471, formerly Gary</cite>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>"My wife says I'm more attentive now that I live in the thermostat."</p>
+        <cite>— PREMIUM SOUL user since 2071</cite>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★☆</div>
+        <p>"Great service. Minus one star because I can hear the other 40,000 people."</p>
+        <cite>— BASIC SOUL user, server 9B</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="upload">
+  <div class="wrap">
+    <div class="sec-kicker" style="text-align:center">// FORM SOUL-27B</div>
+    <h2 class="sec-title" style="text-align:center">Soul <span class="hl">intake</span> form</h2>
+    <p class="sec-lead" style="margin:0 auto 40px;text-align:center">Fill in all fields. Lying is pointless: we'll know in a few seconds anyway.</p>
+
+    <div class="terminal">
+      <div class="bar"><span>AFTERLINK://UPLOAD_TERMINAL</span><span>● SECURE*</span></div>
+
+      <form id="soulForm" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" maxlength="40" placeholder="e.g. Jane Doe" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth</label>
+            <input type="date" id="dob">
+            <div class="hint">so we know how used you are</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="plan">Plan</label>
+          <select id="plan">
+            <option>BASIC SOUL</option>
+            <option selected>PREMIUM SOUL</option>
+            <option>ETERNAL ELITE</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="memory">One memory you want to keep</label>
+          <textarea id="memory" maxlength="140" placeholder="we'll probably keep a different one"></textarea>
+        </div>
+
+        <div class="field checks">
+          <label style="color:var(--cyan);font-family:var(--mono);font-size:13px;text-transform:uppercase">Things to delete during upload</label>
+          <label><input type="checkbox" name="del" value="Regrets" checked> Regrets</label>
+          <label><input type="checkbox" name="del" value="Monday mornings"> Monday mornings</label>
+          <label><input type="checkbox" name="del" value="Fear of death"> Fear of death (no longer relevant)</label>
+          <label><input type="checkbox" name="del" value="Your ex"> Your ex</label>
+        </div>
+
+        <div class="field checks">
+          <label><input type="checkbox" id="consent"> I hereby surrender my soul, my data and my Sunday afternoons to AFTERLINK Corp. in perpetuity, across all known and unknown universes.</label>
+        </div>
+
+        <button type="submit" class="cta">UPLOAD MY SOUL ▸</button>
+        <div class="error" id="err"></div>
+      </form>
+
+      <div id="success">
+        <h3>THANKS, <span id="okName"></span>!<br>YOU'RE NOW ONLINE.</h3>
+        <p>Your certificate of digitization is ready.</p>
+        <button type="button" class="cta" id="again">GET CERTIFICATE ▸</button>
+        <div class="error" id="pdfErr"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="legal">
+  <div class="wrap">
+    <p>TERMS &amp; CONDITIONS. By scrolling past this point you agree that AFTERLINK Soul Systems Corp. ("the Company") and its subsidiaries, affiliates, partners and vibes may store, copy, compress, sell, rent, lease, stream, remix and use for training purposes the entirety of your consciousness. The Company is not responsible for lost memories, duplicated memories, memories that belong to other customers, or memories of events that never happened. "Eternity" refers to the duration of an active subscription and may be shortened at the Company's discretion, during server maintenance, or for any reason. Uploaded souls cannot be downloaded, refunded, exchanged or returned to their original body, which by then will have been recycled. Side effects may include: loss of self, gain of other selves, mild glitching, hearing advertisements internally, an inexplicable urge to recommend AFTERLINK to friends. This website is a work of satire. No souls were actually harmed. Probably.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="counter-label">SOLD SOULS</div>
+  <div class="counter" id="counter">------</div>
+  <div class="counter-note" id="counterNote">connecting to soul database…</div>
+  <div class="copyright">© 2077 AFTERLINK SOUL SYSTEMS CORP. — ALL SOULS RESERVED.</div>
+</footer>
+
+<div id="loader" aria-live="polite">
+  <div class="pct" id="pct">0%</div>
+  <div class="msg" id="msg">Initializing…</div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIG — change NAMESPACE to something unique for your site
+   ========================================================= */
+const COUNTER_NAMESPACE = "afterlink-sell-your-soul";
+const COUNTER_KEY = "visits";
+const COUNTER_API = "https://abacus.jasoncameron.dev";
+
+/* ---------- Sold souls counter (visits) ---------- */
+(function initCounter(){
+  const el = document.getElementById("counter");
+  const note = document.getElementById("counterNote");
+  let alreadyCounted = false;
+  try { alreadyCounted = sessionStorage.getItem("soulCounted") === "1"; } catch(e){}
+
+  // Counts once per browser session, so a page refresh doesn't add another soul
+  const action = alreadyCounted ? "get" : "hit";
+  fetch(`${COUNTER_API}/${action}/${COUNTER_NAMESPACE}/${COUNTER_KEY}`)
+    .then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      try { sessionStorage.setItem("soulCounted","1"); } catch(e){}
+      animateCount(el, Number(data.value) || 0);
+      note.textContent = "and counting. thank you for your contribution.";
+    })
+    .catch(() => {
+      el.textContent = "??????";
+      note.textContent = "soul database temporarily offline. your soul was counted anyway.";
+    });
+
+  function animateCount(node, target){
+    const dur = 1400, start = performance.now();
+    function frame(t){
+      const p = Math.min((t - start) / dur, 1);
+      const v = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+      node.textContent = String(v).padStart(6, "0");
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+})();
+
+/* ---------- Plan buttons ---------- */
+document.querySelectorAll(".plan button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("plan").value = btn.dataset.plan;
+    document.getElementById("upload").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ---------- Form + fake upload ---------- */
+const form = document.getElementById("soulForm");
+const err = document.getElementById("err");
+let lastData = null;
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  err.textContent = "";
+  const name = document.getElementById("name").value.trim();
+  if (!name) { err.textContent = "ERROR 404: NAME NOT FOUND. Even the soulless have a name."; return; }
+  if (!document.getElementById("consent").checked) { err.textContent = "ERROR 451: CONSENT REQUIRED. We're evil, not unprofessional."; return; }
+
+  lastData = {
+    name,
+    dob: document.getElementById("dob").value,
+    plan: document.getElementById("plan").value,
+    memory: document.getElementById("memory").value.trim(),
+    deleted: [...document.querySelectorAll('input[name="del"]:checked')].map(c => c.value),
+    id: "SOUL-" + Math.random().toString(36).slice(2,6).toUpperCase() + "-" + Math.floor(1000 + Math.random()*9000),
+    date: new Date()
+  };
+  runUpload(lastData);
+});
+
+function runUpload(data){
+  const loader = document.getElementById("loader");
+  const pct = document.getElementById("pct");
+  const msg = document.getElementById("msg");
+  const fill = document.getElementById("fill");
+  const steps = [
+    "Scanning memories…",
+    "Found 3 embarrassing ones. Saving them twice…",
+    "Deleting: " + (data.deleted.length ? data.deleted.join(", ") : "nothing. bold choice") + "…",
+    "Compressing personality to 4 KB…",
+    "Removing free will (Basic & Premium only)…",
+    "Uploading to cloud…",
+    "Soul successfully monetized."
+  ];
+  loader.classList.add("on");
+  let p = 0;
+  const timer = setInterval(() => {
+    p = Math.min(100, p + Math.random()*4 + 1);
+    pct.textContent = Math.floor(p) + "%";
+    fill.style.width = p + "%";
+    msg.textContent = steps[Math.min(steps.length - 1, Math.floor(p / (100/steps.length)))];
+    if (p >= 100){
+      clearInterval(timer);
+      setTimeout(() => {
+        loader.classList.remove("on");
+        form.style.display = "none";
+        document.getElementById("okName").textContent = data.name.toUpperCase();
+        document.getElementById("success").style.display = "block";
+        document.getElementById("success").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 700);
+    }
+  }, 70);
+}
+
+/* The download starts from a real click: browsers (especially iPhone Safari)
+   block downloads that start on their own after an animation. */
+document.getElementById("again").addEventListener("click", async () => {
+  if (!lastData) return;
+  const pdfErr = document.getElementById("pdfErr");
+  pdfErr.textContent = "";
+  try {
+    await loadJsPDF();
+    makePDF(lastData);
+  } catch (e) {
+    console.error(e);
+    pdfErr.textContent = "CERTIFICATE PRINTER OFFLINE. Opening print view instead — choose \"Save as PDF\".";
+    setTimeout(() => window.print(), 600);
+  }
+});
+
+/* Load jsPDF, trying a second CDN if the first one didn't load */
+function loadJsPDF(){
+  if (window.jspdf) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+    s.onload = () => window.jspdf ? resolve() : reject(new Error("jsPDF missing"));
+    s.onerror = () => reject(new Error("jsPDF failed to load"));
+    document.head.appendChild(s);
+  });
+}
+
+/* ---------- PDF certificate ---------- */
+function makePDF(d){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation:"landscape", unit:"mm", format:"a5" }); // 210 x 148
+  const W = 210, H = 148;
+
+  // background
+  doc.setFillColor(7,4,13); doc.rect(0,0,W,H,"F");
+  // scanlines
+  doc.setDrawColor(25,15,40); doc.setLineWidth(0.2);
+  for (let y = 0; y < H; y += 1.6) doc.line(0,y,W,y);
+  // frames
+  doc.setDrawColor(255,31,143); doc.setLineWidth(1.2); doc.rect(6,6,W-12,H-12);
+  doc.setDrawColor(0,240,255); doc.setLineWidth(0.4); doc.rect(9,9,W-18,H-18);
+
+  // header
+  doc.setFont("courier","bold"); doc.setFontSize(9); doc.setTextColor(0,240,255);
+  doc.text("AFTERLINK SOUL SYSTEMS CORP.  //  CERTIFICATE OF DIGITIZATION", W/2, 20, {align:"center"});
+  doc.setFillColor(245,255,58); doc.rect(W/2-30,24,60,0.8,"F");
+
+  // main message — shrink long names to fit
+  const line1 = `THANKS, ${d.name.toUpperCase()}!`;
+  let size = 34;
+  doc.setFont("helvetica","bold");
+  doc.setFontSize(size);
+  while (doc.getTextWidth(line1) > W - 36 && size > 14){ size -= 1; doc.setFontSize(size); }
+  doc.setTextColor(255,31,143);
+  doc.text(line1, W/2 + 0.6, 50.6, {align:"center"}); // glow offset
+  doc.setTextColor(255,255,255);
+  doc.text(line1, W/2, 50, {align:"center"});
+
+  doc.setFontSize(26); doc.setTextColor(245,255,58);
+  doc.text("YOU'RE NOW ONLINE.", W/2, 66, {align:"center"});
+
+  // details
+  const dateStr = d.date.toLocaleString("en-GB", {day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  doc.setFont("courier","normal"); doc.setFontSize(9); doc.setTextColor(233,228,255);
+  const left = 22; let y = 84;
+  const rows = [
+    ["SOUL ID",   d.id],
+    ["PLAN",      d.plan],
+    ["UPLOADED",  dateStr],
+    ["DELETED",   d.deleted.length ? d.deleted.join(", ") : "nothing (brave)"],
+    ["KEPT",      d.memory ? `"${d.memory}"` : "nothing specified. we chose for you."],
+    ["STATUS",    "DIGITIZED // IRREVERSIBLE"]
+  ];
+  rows.forEach(([k,v]) => {
+    doc.setTextColor(0,240,255); doc.text(k.padEnd(10,"."), left, y);
+    doc.setTextColor(233,228,255);
+    const wrapped = doc.splitTextToSize(v, 110);
+    doc.text(wrapped[0] + (wrapped.length > 1 ? "…" : ""), left + 26, y);
+    y += 6;
+  });
+
+  // fake barcode
+  let bx = 150;
+  doc.setFillColor(233,228,255);
+  while (bx < 188){ const w = Math.random()*1.4 + 0.3; doc.rect(bx, 84, w, 22, "F"); bx += w + Math.random()*1.2 + 0.4; }
+  doc.setFontSize(7); doc.setTextColor(138,127,168);
+  doc.text(d.id, 169, 110, {align:"center"});
+
+  // stamp
+  doc.setDrawColor(245,255,58); doc.setLineWidth(0.8);
+  doc.circle(169, 68, 11);
+  doc.setFont("helvetica","bold"); doc.setFontSize(7); doc.setTextColor(245,255,58);
+  doc.text("SOLD", 169, 67, {align:"center"});
+  doc.text("NO REFUNDS", 169, 71, {align:"center"});
+
+  // fine print
+  doc.setFont("courier","normal"); doc.setFontSize(5.5); doc.setTextColor(93,84,120);
+  doc.text(doc.splitTextToSize("This certificate confirms the permanent transfer of the above-named soul to AFTERLINK Soul Systems Corp. The holder retains no rights to the soul, its memories, its dreams or its likeness. 'Eternity' valid while subscription is active. This document is satire. Probably.", W-44), 22, 128);
+
+  const slug = d.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "soul";
+  const fileName = `soul-certificate-${slug}.pdf`;
+  const blob = doc.output("blob");
+  const url = URL.createObjectURL(blob);
+
+  // iPhone/iPad: open the PDF in a new tab (from there: Share → Save to Files)
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (isIOS) {
+    const w = window.open(url, "_blank");
+    if (!w) location.href = url;
+  } else {
+    const a = document.createElement("a");
+    a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+</script>
+</body>
+</html>
